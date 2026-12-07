@@ -1,5 +1,5 @@
 name: Isolated Wi-Fi Access Point
-version: "0.1.0"
+version: "0.1.1"
 slug: isolated_wifi_ap
 image: ghcr.io/twistedsim/ha-isolated-ap-{arch}
 description: A dedicated Wi-Fi network with DHCP and explicit access to host services. No DNS server.
@@ -51,8 +51,8 @@ schema:
       ip: str
   client_isolation: bool
   host_tcp_ports:
-    - int(1,65535)
+    - match(^[0-9]{1,5}$)
   host_udp_ports:
-    - int(1,65535)
+    - match(^[0-9]{1,5}$)
   trusted_networks:
     - str

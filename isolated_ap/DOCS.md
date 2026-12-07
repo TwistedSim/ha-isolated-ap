@@ -59,7 +59,7 @@ To permit a TCP service at the AP gateway:
 
 ```yaml
 host_tcp_ports:
-  - 8883
+  - "8883"
 ```
 
 The service must actually bind or publish at the gateway address. Application

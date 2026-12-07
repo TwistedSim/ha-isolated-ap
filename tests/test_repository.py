@@ -43,6 +43,12 @@ class RepositoryTests(unittest.TestCase):
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         self.assertIn(f'io.hass.version="{version}"', (ROOT / "isolated_ap/Dockerfile").read_text())
 
+    def test_port_schema_uses_visual_editor_string_lists(self):
+        manifest = yaml.safe_load((ROOT / "isolated_ap/config.yaml").read_text())
+        for field in ("host_tcp_ports", "host_udp_ports"):
+            self.assertEqual(manifest["schema"][field], ["match(^[0-9]{1,5}$)"])
+            self.assertEqual(manifest["options"][field], [])
+
     def test_request_only_expected_host_permissions(self):
         manifest = yaml.safe_load((ROOT / "isolated_ap/config.yaml").read_text())
         self.assertEqual(set(manifest["privileged"]), {"NET_ADMIN", "NET_RAW"})

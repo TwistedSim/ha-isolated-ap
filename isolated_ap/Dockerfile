@@ -6,7 +6,7 @@ RUN apk add --no-cache python3 hostapd dnsmasq iw iproute2 nftables iptables net
 ARG BUILD_ARCH
 LABEL io.hass.name="Isolated Wi-Fi Access Point" \
       io.hass.description="DHCP-only isolated AP; DNS is provided separately" \
-      io.hass.version="0.1.0" \
+      io.hass.version="0.1.1" \
       io.hass.type="addon" \
       io.hass.arch="${BUILD_ARCH}"
 

@@ -34,7 +34,12 @@ def ipv4(value, field):
 
 def ports(values, field):
     require(isinstance(values, list), f"{field} must be a list")
-    require(all(type(p) is int and 1 <= p <= 65535 for p in values),
+    # The visual editor supports string lists, but not numeric lists.
+    require(all(type(p) is int or (isinstance(p, str)
+                and re.fullmatch(r"[0-9]{1,5}", p)) for p in values),
+            f"{field} must contain decimal port numbers")
+    values = [int(p) for p in values]
+    require(all(1 <= p <= 65535 for p in values),
             f"{field} must contain ports from 1 to 65535")
     require(not ({53, 67, 68} & set(values)),
             f"{field}: DNS/DHCP ports are reserved; use dns_servers for DNS")

@@ -88,6 +88,16 @@ class ConfigurationTests(unittest.TestCase):
                              ("dhcp_end", "10.43.0.22")):
             self.reject(field, value)
 
+    def test_port_widget_values_are_validated_and_normalized(self):
+        for field in ("host_tcp_ports", "host_udp_ports"):
+            raw = options()
+            raw[field] = ["1883", "8883", "1883", 8883]
+            self.assertEqual(getattr(Config.parse(raw), field), (1883, 8883))
+            for value in (1883, "1883", ["0"], ["65536"], ["53"], ["67"],
+                          ["68"], ["-1"], ["1.5"], ["1883\n"], [" 1883"],
+                          [True], [1883.0], [None], ["1883;accept"], ["１２"]):
+                self.reject(field, value)
+
     def test_schema_types_are_not_coerced(self):
         self.reject("channel", True)
         self.reject("client_isolation", 1)
