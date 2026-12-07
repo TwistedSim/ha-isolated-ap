@@ -1,0 +1,46 @@
+configuration:
+  trusted_networks:
+    name: Trusted home IPv4 networks
+    description: Private source networks allowed to initiate to Wi-Fi devices. For the Community WireGuard app with default NAT, use that app's container IPv4 as a /32, not its VPN subnet. Ordinary LAN sources need a router route.
+  ssid:
+    name: Wi-Fi network name
+    description: Up to 32 UTF-8 bytes. This creates a separate local network.
+  password:
+    name: Wi-Fi password
+    description: Set a unique password of 8–63 printable ASCII characters before starting.
+  country:
+    name: Regulatory country
+    description: Set your actual two-letter regulatory country before starting. Do not assume the example default applies to your location.
+  channel:
+    name: 2.4 GHz channel
+    description: Channel 1–11. Choose a locally permitted, uncongested channel.
+  interface:
+    name: Wi-Fi interface
+    description: An unused Wi-Fi adapter, usually wlan0. Ethernet must remain the uplink.
+  gateway:
+    name: AP gateway and prefix
+    description: A private IPv4 /24 that does not overlap another host network, e.g. 192.168.99.1/24.
+  dhcp_start:
+    name: First DHCP address
+    description: First address in the dynamic pool. Must not include the gateway.
+  dhcp_end:
+    name: Last DHCP address
+    description: Last address in the dynamic pool, inclusive.
+  lease_hours:
+    name: DHCP lease duration
+    description: Lease lifetime in hours, from 1 to 168.
+  dns_servers:
+    name: External DNS service addresses
+    description: Advertised through DHCP only. For the official Dnsmasq app, use this HA host's Ethernet IPv4. This app runs no DNS server. Empty means no DNS advertised.
+  reservations:
+    name: DHCP reservations
+    description: Fixed IPv4 addresses by MAC, using mac and ip fields. Addresses must be inside the AP subnet.
+  client_isolation:
+    name: Isolate Wi-Fi clients
+    description: Requests station isolation from the Wi-Fi driver. Verify with two clients on your hardware.
+  host_tcp_ports:
+    name: Allowed host TCP ports
+    description: Services clients may reach at the AP gateway IP, including published Docker ports. Empty blocks all except DNS/DHCP policy.
+  host_udp_ports:
+    name: Allowed host UDP ports
+    description: Services clients may reach at the AP gateway IP. Do not list DHCP or DNS ports here.

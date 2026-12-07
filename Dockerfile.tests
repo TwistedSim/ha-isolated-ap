@@ -1,0 +1,8 @@
+FROM isolated-ap:test
+RUN apk add --no-cache py3-yaml
+COPY isolated_ap/app/ /work/isolated_ap/app/
+COPY isolated_ap/config.yaml isolated_ap/Dockerfile /work/isolated_ap/
+COPY isolated_ap/translations/ /work/isolated_ap/translations/
+COPY repository.yaml /work/
+COPY tests/ /work/tests/
+ENTRYPOINT ["python3", "/work/tests/check_kernel.py"]

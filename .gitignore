@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+.env
+.env.*
+secrets.yaml
+options.json
+*.pem
+*.key
+*.pcap
+*.pcapng
+*.tar.gz
+*.zip
+.DS_Store
